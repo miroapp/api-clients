@@ -18,7 +18,7 @@ export class PatchGroupResource {
    */
   'schemas': Array<string>
   /**
-   * A list of patch operations. <br><br> Multiple users can be added or removed from the group (team) in one request. use the array to add or remove multiple users.<br><br> For updating security group name: <br> \"op\"=\"replace\", \"value\"={\"id\":\"13266533725732\", \"displayName\":\"New group name\"} must be provided in the Operations array.
+   * A list of patch operations. <br><br> Multiple users can be added or removed from the group (user group) in one request. Use the array to add or remove multiple users.<br><br> For updating the user group name: <br> \"op\"=\"replace\", \"path\"=\"displayName\", \"value\"=\"New group name\" must be provided in the Operations array.<br><br> For updating the admin-restricted setting: <br> \"op\"=\"replace\", \"path\"=\"urn:miro:params:scim:schemas:extension:usergroup:1.0:Group:adminRestricted\", \"value\"=true must be provided in the Operations array. The setting can also be sent without a path, inside the value object, under the extension URI.
    */
   'operations': Array<PatchGroupResourceOperationsInner>
 

@@ -14,7 +14,7 @@ Do not edit the class manually.
 from __future__ import annotations
 import json
 import pprint
-from pydantic import BaseModel, Field, StrictStr, ValidationError, field_validator
+from pydantic import BaseModel, Field, StrictBool, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
 from miro_api.models.patch_group_resource_operations_inner_value_one_of_inner import (
     PatchGroupResourceOperationsInnerValueOneOfInner,
@@ -25,6 +25,7 @@ from typing_extensions import Literal, Self
 
 PATCHGROUPRESOURCEOPERATIONSINNERVALUE_ONE_OF_SCHEMAS = [
     "List[PatchGroupResourceOperationsInnerValueOneOfInner]",
+    "bool",
     "str",
 ]
 
@@ -40,8 +41,14 @@ class PatchGroupResourceOperationsInnerValue(BaseModel):
     oneof_schema_2_validator: Optional[StrictStr] = Field(
         default=None, description="Human-readable name of the group to be updated."
     )
-    actual_instance: Optional[Union[List[PatchGroupResourceOperationsInnerValueOneOfInner], str]] = None
-    one_of_schemas: List[str] = Field(default=Literal["List[PatchGroupResourceOperationsInnerValueOneOfInner]", "str"])
+    # data type: bool
+    oneof_schema_3_validator: Optional[StrictBool] = Field(
+        default=None, description="New value of the admin-restricted setting. Must be a boolean."
+    )
+    actual_instance: Optional[Union[List[PatchGroupResourceOperationsInnerValueOneOfInner], bool, str]] = None
+    one_of_schemas: List[str] = Field(
+        default=Literal["List[PatchGroupResourceOperationsInnerValueOneOfInner]", "bool", "str"]
+    )
 
     model_config = {
         "validate_assignment": True,
@@ -78,16 +85,22 @@ class PatchGroupResourceOperationsInnerValue(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # validate data type: bool
+        try:
+            instance.oneof_schema_3_validator = v
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         if match > 1:
             # more than 1 match
             raise ValueError(
-                "Multiple matches found when setting `actual_instance` in PatchGroupResourceOperationsInnerValue with oneOf schemas: List[PatchGroupResourceOperationsInnerValueOneOfInner], str. Details: "
+                "Multiple matches found when setting `actual_instance` in PatchGroupResourceOperationsInnerValue with oneOf schemas: List[PatchGroupResourceOperationsInnerValueOneOfInner], bool, str. Details: "
                 + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
-                "No match found when setting `actual_instance` in PatchGroupResourceOperationsInnerValue with oneOf schemas: List[PatchGroupResourceOperationsInnerValueOneOfInner], str. Details: "
+                "No match found when setting `actual_instance` in PatchGroupResourceOperationsInnerValue with oneOf schemas: List[PatchGroupResourceOperationsInnerValueOneOfInner], bool, str. Details: "
                 + ", ".join(error_messages)
             )
         else:
@@ -98,7 +111,7 @@ class PatchGroupResourceOperationsInnerValue(BaseModel):
         return cls.from_json(json.dumps(obj))
 
     @classmethod
-    def from_json(cls, json_str: str) -> Union[List[PatchGroupResourceOperationsInnerValueOneOfInner], str]:
+    def from_json(cls, json_str: str) -> Union[List[PatchGroupResourceOperationsInnerValueOneOfInner], bool, str]:
         """Returns the object represented by the json string"""
         instance = cls.model_construct()
         error_messages = []
@@ -122,11 +135,20 @@ class PatchGroupResourceOperationsInnerValue(BaseModel):
             matches.append(instance.actual_instance)
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into bool
+        try:
+            # validation
+            instance.oneof_schema_3_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.oneof_schema_3_validator
+            matches.append(instance.actual_instance)
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if not matches:
             # no match
             raise ValueError(
-                "No match found when deserializing the JSON string into PatchGroupResourceOperationsInnerValue with oneOf schemas: List[PatchGroupResourceOperationsInnerValueOneOfInner], str. Details: "
+                "No match found when deserializing the JSON string into PatchGroupResourceOperationsInnerValue with oneOf schemas: List[PatchGroupResourceOperationsInnerValueOneOfInner], bool, str. Details: "
                 + ", ".join(error_messages)
             )
 
@@ -146,7 +168,9 @@ class PatchGroupResourceOperationsInnerValue(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], List[PatchGroupResourceOperationsInnerValueOneOfInner], str]]:
+    def to_dict(
+        self,
+    ) -> Optional[Union[Dict[str, Any], List[PatchGroupResourceOperationsInnerValueOneOfInner], bool, str]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None
