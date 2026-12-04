@@ -20,6 +20,9 @@ from pydantic import BaseModel, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from miro_api.models.group_resource_members_inner import GroupResourceMembersInner
 from miro_api.models.group_resource_meta import GroupResourceMeta
+from miro_api.models.group_resource_urn_miro_params_scim_schemas_extension_usergroup10_group import (
+    GroupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group,
+)
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -31,20 +34,30 @@ class GroupResource(BaseModel):
 
     schemas: Optional[List[StrictStr]] = Field(
         default=None,
-        description="Identifies which schema(s) this resource uses. In this case it is the SCIM core Groups schema.",
+        description="Identifies which schema(s) this resource uses. It always contains the SCIM core Groups schema. When the response includes the admin-restricted extension, it also contains urn:miro:params:scim:schemas:extension:usergroup:1.0:Group.",
     )
     id: Optional[StrictStr] = Field(
-        default=None, description="A server-assigned, unique identifier for this Group (team)."
+        default=None, description="A server-assigned, unique identifier for this Group (user group)."
     )
     meta: Optional[GroupResourceMeta] = None
     display_name: Optional[StrictStr] = Field(
-        default=None, description="A human readable name for the Group (team).", alias="displayName"
+        default=None, description="A human readable name for the Group (user group).", alias="displayName"
     )
     members: Optional[List[GroupResourceMembersInner]] = Field(
-        default=None, description="A list of all members that are part of the Group (team)."
+        default=None, description="A list of all members that are part of the Group (user group)."
     )
+    urnmiroparamsscimschemasextensionusergroup1_0_group: Optional[
+        GroupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group
+    ] = Field(default=None, alias="urn:miro:params:scim:schemas:extension:usergroup:1.0:Group")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["schemas", "id", "meta", "displayName", "members"]
+    __properties: ClassVar[List[str]] = [
+        "schemas",
+        "id",
+        "meta",
+        "displayName",
+        "members",
+        "urn:miro:params:scim:schemas:extension:usergroup:1.0:Group",
+    ]
 
     model_config = {
         "populate_by_name": True,
@@ -98,6 +111,11 @@ class GroupResource(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict["members"] = _items
+        # override the default output from pydantic by calling `to_dict()` of urnmiroparamsscimschemasextensionusergroup1_0_group
+        if self.urnmiroparamsscimschemasextensionusergroup1_0_group:
+            _dict["urn:miro:params:scim:schemas:extension:usergroup:1.0:Group"] = (
+                self.urnmiroparamsscimschemasextensionusergroup1_0_group.to_dict()
+            )
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -123,6 +141,13 @@ class GroupResource(BaseModel):
                 "members": (
                     [GroupResourceMembersInner.from_dict(_item) for _item in obj["members"]]
                     if obj.get("members") is not None
+                    else None
+                ),
+                "urn:miro:params:scim:schemas:extension:usergroup:1.0:Group": (
+                    GroupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group.from_dict(
+                        obj["urn:miro:params:scim:schemas:extension:usergroup:1.0:Group"]
+                    )
+                    if obj.get("urn:miro:params:scim:schemas:extension:usergroup:1.0:Group") is not None
                     else None
                 ),
             }
