@@ -1,0 +1,11 @@
+url_path,views_total,views_unique
+/miroapp/api-clients,37,20
+/miroapp/api-clients/pulls,22,9
+/miroapp/api-clients/issues,20,13
+/miroapp/api-clients/blob/main/CHANGELOG.md,9,8
+/miroapp/api-clients/blob/main/packages/generator/spec.json,8,7
+/miroapp/api-clients/blob/main/CONTRIBUTING.md,5,3
+/miroapp/api-clients/insights,5,3
+/miroapp/api-clients/activity,4,4
+/miroapp/api-clients/blob/main/.gitignore,4,4
+/miroapp/api-clients/commit/e967089dc87ad06bc5267d7e3a38f38cf0d8aadf,4,4
