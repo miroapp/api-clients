@@ -50,8 +50,12 @@ class PatchGroupResourceOperationsInner(BaseModel):
         if value is None:
             return value
 
-        if value not in set(["members", "displayName"]):
-            raise ValueError("must be one of enum values ('members', 'displayName')")
+        if value not in set(
+            ["members", "displayName", "urn:miro:params:scim:schemas:extension:usergroup:1.0:Group:adminRestricted"]
+        ):
+            raise ValueError(
+                "must be one of enum values ('members', 'displayName', 'urn:miro:params:scim:schemas:extension:usergroup:1.0:Group:adminRestricted')"
+            )
         return value
 
     model_config = {
