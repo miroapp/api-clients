@@ -10,17 +10,15 @@
  * Do not edit the class manually.
  */
 
-import {OrganizationInformation} from './organizationInformation'
-import {TeamInformation} from './teamInformation'
-import {UserInformation} from './userInformation'
-
-export class TokenInformation {
-  'type': string
-  'organization': OrganizationInformation
-  'team': TeamInformation
-  'createdBy': UserInformation
-  'user': UserInformation
-  'scopes'?: Array<string>
+/**
+ * @internal
+ * Miro extension of the Group resource. Schema URI: urn:miro:params:scim:schemas:extension:usergroup:1.0:Group. <br><br>Admin-restricted user groups are visible and usable only by Company Admins.
+ */
+export class GroupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group {
+  /**
+   * Whether the user group is admin-restricted. Returned only for organizations whose SCIM groups are managed as Miro user groups; for other organizations the whole extension is omitted from the response.
+   */
+  'adminRestricted'?: boolean
 
   /** @ignore */
   static discriminator: string | undefined = undefined
@@ -28,39 +26,14 @@ export class TokenInformation {
   /** @ignore */
   static attributeTypeMap: Array<{name: string; baseName: string; type: string}> = [
     {
-      name: 'type',
-      baseName: 'type',
-      type: 'string',
-    },
-    {
-      name: 'organization',
-      baseName: 'organization',
-      type: 'OrganizationInformation',
-    },
-    {
-      name: 'team',
-      baseName: 'team',
-      type: 'TeamInformation',
-    },
-    {
-      name: 'createdBy',
-      baseName: 'createdBy',
-      type: 'UserInformation',
-    },
-    {
-      name: 'user',
-      baseName: 'user',
-      type: 'UserInformation',
-    },
-    {
-      name: 'scopes',
-      baseName: 'scopes',
-      type: 'Array<string>',
+      name: 'adminRestricted',
+      baseName: 'adminRestricted',
+      type: 'boolean',
     },
   ]
 
   /** @ignore */
   static getAttributeTypeMap() {
-    return TokenInformation.attributeTypeMap
+    return GroupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group.attributeTypeMap
   }
 }

@@ -16,7 +16,7 @@
  */
 export class UpdateFrameStyle {
   /**
-   * Fill color for the frame. Hex values: `#f5f6f8` `#d5f692` `#d0e17a` `#93d275` `#67c6c0` `#23bfe7` `#a6ccf5` `#7b92ff` `#fff9b1` `#f5d128` `#ff9d48` `#f16c7f` `#ea94bb` `#ffcee0` `#b384bb` `#000000`
+   * Fill color for the frame. Hex values: `#f5f6f8` `#d5f692` `#d0e17a` `#93d275` `#67c6c0` `#23bfe7` `#a6ccf5` `#7b92ff` `#fff9b1` `#f5d128` `#ff9d48` `#f16c7f` `#ea94bb` `#ffcee0` `#b384bb` `#000000` `#fffffffe` `#fffffffe` is the board theme default: the frame follows the board theme (light on a light board, dark on a dark board). It works only on boards with an Automatic theme. On boards with a manual theme, the frame is shown as white, and when a board switches from Automatic to a manual theme, its theme-default frames turn white. Frames drawn in the Miro UI on boards with an Automatic theme start with this fill, so you can get `#fffffffe` even if no one selected it. The Web SDK reports this value as `default`.
    */
   'fillColor'?: string
 
