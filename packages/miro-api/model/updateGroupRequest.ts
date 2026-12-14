@@ -12,13 +12,21 @@
 
 export class UpdateGroupRequest {
   /**
-   * New name for the user group being updated.
+   * New name for the user group being updated. For user groups that are managed externally, the name can be changed only when `externalNameSynced` is `false`.
    */
   'name'?: string
   /**
-   * New description of the user group.
+   * New description of the user group. The description cannot be changed for user groups that are managed externally.
    */
   'description'?: string
+  /**
+   * Set to `true` to keep the Miro name of the user group synchronized with its external (IdP) name, or `false` to manage the name in Miro independently. Can be set only for externally-managed user groups.
+   */
+  'externalNameSynced'?: boolean
+  /**
+   * Set to `true` to make the user group admin-restricted, or `false` to remove the restriction. If omitted, the current value is kept. Must be a boolean; any other value is rejected with a `400` error.
+   */
+  'adminRestricted'?: boolean
 
   /** @ignore */
   static discriminator: string | undefined = undefined
@@ -34,6 +42,16 @@ export class UpdateGroupRequest {
       name: 'description',
       baseName: 'description',
       type: 'string',
+    },
+    {
+      name: 'externalNameSynced',
+      baseName: 'externalNameSynced',
+      type: 'boolean',
+    },
+    {
+      name: 'adminRestricted',
+      baseName: 'adminRestricted',
+      type: 'boolean',
     },
   ]
 
