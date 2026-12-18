@@ -1,0 +1,11 @@
+url_path,views_total,views_unique
+/miroapp/api-clients,32,24
+/miroapp/api-clients/pulls,18,5
+/miroapp/api-clients/issues,13,10
+/miroapp/api-clients/blob/main/packages/generator/spec.json,6,5
+/miroapp/api-clients/pull/515,2,2
+/miroapp/api-clients/tree/main/packages,2,2
+/miroapp/api-clients/blob/e8d805a4e04df584119153d3fcc0d8edbe6a03f4/packages/miro-api-python/miro_api/models/frame_style.py,2,1
+/miroapp/api-clients/tree/main/packages/miro-api,2,1
+/miroapp/api-clients/blob/041de24ebf7955432b447d887ede066ad4c7e2c7/packages/generator/spec.json,1,1
+/miroapp/api-clients/blob/e8d805a4e04df584119153d3fcc0d8edbe6a03f4/packages/miro-api/model/frameStyle.ts,1,1
