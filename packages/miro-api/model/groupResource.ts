@@ -12,25 +12,27 @@
 
 import {GroupResourceMembersInner} from './groupResourceMembersInner'
 import {GroupResourceMeta} from './groupResourceMeta'
+import {GroupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group} from './groupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group'
 
 export class GroupResource {
   /**
-   * Identifies which schema(s) this resource uses. In this case it is the SCIM core Groups schema.
+   * Identifies which schema(s) this resource uses. It always contains the SCIM core Groups schema. When the response includes the admin-restricted extension, it also contains urn:miro:params:scim:schemas:extension:usergroup:1.0:Group.
    */
   'schemas'?: Array<string>
   /**
-   * A server-assigned, unique identifier for this Group (team).
+   * A server-assigned, unique identifier for this Group (user group).
    */
   'id'?: string
   'meta'?: GroupResourceMeta
   /**
-   * A human readable name for the Group (team).
+   * A human readable name for the Group (user group).
    */
   'displayName'?: string
   /**
-   * A list of all members that are part of the Group (team).
+   * A list of all members that are part of the Group (user group).
    */
   'members'?: Array<GroupResourceMembersInner>
+  'urnmiroparamsscimschemasextensionusergroup10Group'?: GroupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group
 
   /** @ignore */
   static discriminator: string | undefined = undefined
@@ -61,6 +63,11 @@ export class GroupResource {
       name: 'members',
       baseName: 'members',
       type: 'Array<GroupResourceMembersInner>',
+    },
+    {
+      name: 'urnmiroparamsscimschemasextensionusergroup10Group',
+      baseName: 'urn:miro:params:scim:schemas:extension:usergroup:1.0:Group',
+      type: 'GroupResourceUrnMiroParamsScimSchemasExtensionUsergroup10Group',
     },
   ]
 

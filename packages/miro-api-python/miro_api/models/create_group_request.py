@@ -16,7 +16,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -32,8 +32,13 @@ class CreateGroupRequest(BaseModel):
     description: Optional[Annotated[str, Field(min_length=0, strict=True, max_length=300)]] = Field(
         default=None, description="Description of the user group being created."
     )
+    admin_restricted: Optional[StrictBool] = Field(
+        default=False,
+        description="Set to `true` to create the user group as admin-restricted, or `false` to create a regular user group. Must be a boolean; any other value is rejected with a `400` error. Admin-restricted user groups are not visible to regular users, who cannot find, select, or share content with them. This API always returns admin-restricted user groups.",
+        alias="adminRestricted",
+    )
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description"]
+    __properties: ClassVar[List[str]] = ["name", "description", "adminRestricted"]
 
     model_config = {
         "populate_by_name": True,
@@ -93,7 +98,13 @@ class CreateGroupRequest(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"name": obj.get("name"), "description": obj.get("description")})
+        _obj = cls.model_validate(
+            {
+                "name": obj.get("name"),
+                "description": obj.get("description"),
+                "adminRestricted": obj.get("adminRestricted") if obj.get("adminRestricted") is not None else False,
+            }
+        )
         # store additional fields in additional_properties
         for _key in obj.keys():
             if _key not in cls.__properties:
