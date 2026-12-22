@@ -19,6 +19,10 @@ export class CreateGroupRequest {
    * Description of the user group being created.
    */
   'description'?: string
+  /**
+   * Set to `true` to create the user group as admin-restricted, or `false` to create a regular user group. Must be a boolean; any other value is rejected with a `400` error. Admin-restricted user groups are not visible to regular users, who cannot find, select, or share content with them. This API always returns admin-restricted user groups.
+   */
+  'adminRestricted'?: boolean = false
 
   /** @ignore */
   static discriminator: string | undefined = undefined
@@ -34,6 +38,11 @@ export class CreateGroupRequest {
       name: 'description',
       baseName: 'description',
       type: 'string',
+    },
+    {
+      name: 'adminRestricted',
+      baseName: 'adminRestricted',
+      type: 'boolean',
     },
   ]
 

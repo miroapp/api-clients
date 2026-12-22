@@ -64,5 +64,7 @@ export namespace PatchGroupResourceOperationsInner {
   export const PathEnum = {
     Members: 'members',
     DisplayName: 'displayName',
+    Urnmiroparamsscimschemasextensionusergroup10GroupadminRestricted:
+      'urn:miro:params:scim:schemas:extension:usergroup:1.0:Group:adminRestricted',
   } as const
 }
